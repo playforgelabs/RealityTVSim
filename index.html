@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reality TV Sim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="title-screen">
+    <h1>🎬 Reality TV Sim</h1>
+    <p>Select a Reality TV Competition:</p>
+    <button onclick="startGame('Love Island')">Love Island</button>
+    <!-- Future competitions -->
+    <button disabled>Survivor (Coming Soon)</button>
+    <button disabled>Big Brother (Coming Soon)</button>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+  <div id="create-sim" style="display:none;">
+    <h2>Create Your Contestant</h2>
+    
+    <label for="playerName">Name:</label>
+    <input type="text" id="playerName" placeholder="Enter your name"><br><br>
+
+    <label for="gender">Gender:</label>
+    <select id="gender">
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select><br><br>
+
+    <label for="faceImage">Upload Face Image:</label>
+    <input type="file" id="faceImage" accept="image/*" onchange="previewFace(event)"><br><br>
+
+    <!-- Avatar preview -->
+    <canvas id="avatarPreview" width="300" height="400" style="border:1px solid #000;"></canvas><br><br>
+
+    <button onclick="finishCreateSim()">Generate Character</button>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
